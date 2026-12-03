@@ -1,23 +1,28 @@
 import type { Metadata } from "next";
+import { Figtree } from "next/font/google";
 import "./globals.css";
-import "./custom.css"
-import { Toaster } from "@/components/ui/sonner";
+import { SiteFooter, SiteHeader } from "@/components/site/site-chrome";
+
+const figtree = Figtree({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-figtree",
+});
 
 export const metadata: Metadata = {
-  title: "Honey Comb AI",
+  title: "Honeycomb — The AI quoting team for precision manufacturers",
   description:
-    "The GTM Intelligence Layer for complex B2B revenue teams—reads intent signals, coordinates engagement, and keeps deals moving from pre-pipeline through post-meeting execution.",
+    "Quote faster. Win more jobs. Honeycomb is the AI quoting team made for precision manufacturers.",
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: 'any' },
-      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
-      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' }
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
     ],
-    apple: '/apple-touch-icon.png',
+    apple: "/apple-touch-icon.png",
   },
-  manifest: '/manifest.json',
+  manifest: "/manifest.json",
 };
-
 
 export default function RootLayout({
   children,
@@ -25,12 +30,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className="antialiased"
-      >
-              <main className="flex-1 flex flex-col w-full">{children}</main>
-              <Toaster />
+    <html lang="en" className={figtree.variable}>
+      <body className={`${figtree.className} bg-[#f7f5f1] text-[#17140f] antialiased`}>
+        <SiteHeader />
+        {children}
+        <SiteFooter />
       </body>
     </html>
   );

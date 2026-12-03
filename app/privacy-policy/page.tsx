@@ -1,9 +1,6 @@
 
 import React from 'react';
 import { Metadata } from 'next';
-import Header from "@/components/Landing/Desktop/header";
-import Footer from "@/components/Landing/Desktop/footer";
-import { MobileHeader } from "@/components/Landing/Mobile/MobileHeader";
 
 export const metadata: Metadata = {
   title: 'Privacy Policy | HoneyComb AI',
@@ -12,16 +9,8 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicy() {
   return (
-    <div className="min-h-screen bg-gray-50">
-       {/* Navigation */}
-       <div className="hidden md:block">
-        <Header />
-      </div>
-      <div className="block md:hidden">
-        <MobileHeader />
-      </div>
-
-      <main className="pt-24 pb-20 px-6 lg:px-8">
+    <div className="min-h-screen bg-[#f7f5f1]">
+      <main className="pb-20 px-6 lg:px-8">
         <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border border-gray-100 p-8 md:p-16">
           {/* Header Section */}
           <div className="mb-12 border-b border-gray-100 pb-8">
@@ -114,7 +103,7 @@ export default function PrivacyPolicy() {
                 <li>Opt out of marketing emails at any time by clicking "unsubscribe."</li>
               </ul>
               <p className="mt-4">
-                To exercise these rights, contact us at <a href="mailto:contact@honeycomb.ai" className="text-amber-600 hover:text-amber-700 font-medium underline decoration-amber-200 underline-offset-4 transition-colors">contact@honeycomb.ai</a>.
+                To exercise these rights, contact us at <a href="mailto:ankush@honeycombai.in" className="text-amber-600 hover:text-amber-700 font-medium underline decoration-amber-200 underline-offset-4 transition-colors">ankush@honeycombai.in</a>.
               </p>
             </section>
 
@@ -215,7 +204,7 @@ export default function PrivacyPolicy() {
                 Contact Us
               </h2>
               <p className="mb-8">
-                If you have questions or concerns about this Privacy Policy, please email us at: <a href="mailto:contact@honeycomb.ai" className="text-amber-600 hover:text-amber-700 font-medium underline decoration-amber-200 underline-offset-4 transition-colors">contact@honeycomb.ai</a>
+                If you have questions or concerns about this Privacy Policy, please email us at: <a href="mailto:ankush@honeycombai.in" className="text-amber-600 hover:text-amber-700 font-medium underline decoration-amber-200 underline-offset-4 transition-colors">ankush@honeycombai.in</a>
               </p>
               <p className="text-sm text-gray-400">
                Copyright ©2025 HoneyComb AI. All rights reserved | Privacy Policy
@@ -226,7 +215,6 @@ export default function PrivacyPolicy() {
         </div>
       </main>
 
-      <Footer />
     </div>
   );
 }

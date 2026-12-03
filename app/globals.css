@@ -1,6 +1,5 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "driver.js/dist/driver.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -233,4 +232,41 @@
   6.944444444% { bottom: 0; height: 100%; }
   50% { top: 0; height: 100%; }
   59.94444443% { top: 0; height: 0; }
+}
+
+::selection {
+  background: #ffd591;
+  color: #1a1206;
+}
+
+:focus-visible {
+  outline: 2px solid #ff9d00;
+  outline-offset: 3px;
+}
+
+@keyframes hc-scan {
+  0% { transform: translateY(0); opacity: 0; }
+  8% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translateY(340px); opacity: 0.2; }
+}
+
+@keyframes hc-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.hc-scan {
+  animation: hc-scan 3.4s linear infinite;
+}
+
+.hc-fill {
+  animation: hc-fill linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hc-scan,
+  .hc-fill {
+    animation: none;
+  }
 }
